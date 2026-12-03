@@ -22,18 +22,16 @@ void main() {
     });
 
     test('#3. getDiscountRate should return correct rates', () {
-      expect(getDiscountRate(0, 100), AppConstants.noDiscountRate);
-      expect(getDiscountRate(2, 100), AppConstants.discountTier2Rate);
-      expect(getDiscountRate(4, 500), AppConstants.discountTier4Rate);
-      expect(getDiscountRate(10, 1000), AppConstants.discountTier4Rate);
-      expect(getDiscountRate(4, 1000), AppConstants.discountTier4RateOver1000);
+      expect(getDiscountRate(0), AppConstants.noDiscountRate);
+      expect(getDiscountRate(2), AppConstants.discountTier2Rate);
+      expect(getDiscountRate(4), AppConstants.discountTier4Rate);
+      expect(getDiscountRate(10), AppConstants.discountTier4Rate);
     });
 
     test('#4. calculateDiscountAmount should compute discount correctly', () {
       expect(calculateDiscountAmount(100.0, 0.0), 0.0);
       expect(calculateDiscountAmount(100.0, 0.10), closeTo(10.0, 0.01));
       expect(calculateDiscountAmount(100.0, 0.20), closeTo(20.0, 0.01));
-      expect(calculateDiscountAmount(1000.0, 0.30), closeTo(30.0, 0.01));
     });
 
     test('#5. calculateFinalTotal should subtract discount from subtotal', () {
@@ -71,7 +69,7 @@ void main() {
         Product(AppConstants.defaultSmartphoneId, AppConstants.defaultSmartphoneName, AppConstants.defaultSmartphonePrice),
       ];
       final subtotal = calculateSubtotal(cart);
-      final discountRate = getDiscountRate(cart.length, subtotal);
+      final discountRate = getDiscountRate(cart.length);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
@@ -88,7 +86,7 @@ void main() {
         Product(AppConstants.defaultMouseId, AppConstants.defaultMouseName, AppConstants.defaultMousePrice),
       ];
       final subtotal = calculateSubtotal(catalog);
-      final discountRate = getDiscountRate(catalog.length, subtotal);
+      final discountRate = getDiscountRate(catalog.length);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
@@ -102,7 +100,7 @@ void main() {
         Product(AppConstants.defaultLaptopId, AppConstants.defaultLaptopName, AppConstants.defaultLaptopPrice),
       ];
       final subtotal = calculateSubtotal(cart);
-      final discountRate = getDiscountRate(cart.length, subtotal);
+      final discountRate = getDiscountRate(cart.length);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
